@@ -38,7 +38,15 @@ def cmd_run(a) -> int:
         Path(a.html).write_text(html_report(run))
     _summary_out(markdown(run))
     print(f"\nsaved {a.out}" + (f" and {a.html}" if a.html else ""), file=sys.stderr)
-    if a.min_pass is not None and run["summary"]["pass_rate"] < a.min_pass:
+    s = run["summary"]
+    if s["errors"] >= s["runs"]:
+        first = next(r["trace"]["error"] for r in run["results"] if r["trace"]["error"])
+        print(f"\nevery run errored, so this run can't be a baseline. First error: {first[:300]}", file=sys.stderr)
+        return 2
+    if a.max_errors is not None and s["errors"] > a.max_errors:
+        print(f"\n{s['errors']} runs errored (max {a.max_errors})", file=sys.stderr)
+        return 2
+    if a.min_pass is not None and s["pass_rate"] < a.min_pass:
         return 1
     return 0
 
@@ -71,6 +79,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--out", default="runs/latest.json")
     r.add_argument("--html")
     r.add_argument("--min-pass", type=float)
+    r.add_argument("--max-errors", type=int, help="exit 2 if more runs than this raise (all erroring always exits 2)")
     r.set_defaults(fn=cmd_run)
 
     c = sub.add_parser("compare", help="gate a run against a baseline")

@@ -11,4 +11,4 @@ __all__ = [
     "register", "calibrate", "weighted_kappa", "Gate", "compare", "KeywordJudge", "LLMJudge", "make_judge",
     "run_suite", "save_run", "load_suite", "record_llm", "record_tool", "register_price", "tool",
 ]
-__version__ = "0.1.0"
+__version__ = "0.1.1"

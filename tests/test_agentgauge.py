@@ -100,3 +100,18 @@ def test_example_end_to_end(tmp_path, monkeypatch):
     assert s["pass_rate"] >= 0.9 and s["flaky_cases"] == ["in-pre-existing"]
     assert main(["compare", str(good), str(bad)]) == 1  # the regression is caught
     assert main(["compare", str(good), str(good)]) == 0
+
+
+def test_all_errors_is_not_a_baseline(tmp_path, monkeypatch):
+    monkeypatch.chdir(EX)
+    import agent as ex
+
+    def broke(x):
+        raise RuntimeError("402 credits depleted")
+
+    monkeypatch.setattr(ex, "broke", broke, raising=False)
+    out, good = tmp_path / "broken.json", tmp_path / "good.json"
+    assert main(["run", "suite.yaml", "--agent", "agent:broke", "--out", str(out)]) == 2
+    main(["run", "suite.yaml", "--agent", "agent:appeal_agent", "--out", str(good)])
+    v = compare(json.loads(out.read_text()), json.loads(good.read_text()))
+    assert not v.ok and "baseline is invalid" in v.reasons[0]

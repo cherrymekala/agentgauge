@@ -96,7 +96,7 @@ Register prices with `agentgauge.register_price(model, usd_per_m_input, usd_per_
 ## Tests
 
 ```bash
-pip install -e ".[dev]" && pytest -q   # 24 tests
+pip install -e ".[dev]" && pytest -q   # 25 tests
 ```
 
 MIT licensed.

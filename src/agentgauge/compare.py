@@ -32,6 +32,10 @@ def compare(baseline: dict[str, Any], current: dict[str, Any], gate: Gate | None
     g = gate or Gate()
     b, c = baseline["summary"], current["summary"]
     v = Verdict(ok=True)
+    if b.get("errors", 0) >= b.get("runs", 1):
+        v.ok = False
+        v.reasons.append("baseline is invalid: every run in it errored, so there is nothing to compare against")
+        return v
     d_pass = c["pass_rate"] - b["pass_rate"]
     d_cost = _rel(c["cost_mean_usd"], b["cost_mean_usd"])
     d_lat = _rel(c["latency_p95_s"], b["latency_p95_s"])
