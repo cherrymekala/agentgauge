@@ -1,0 +1,88 @@
+suite:
+  name: claim-appeal
+  repeats: 3
+  pass_threshold: 0.8
+  judge:
+    provider: keyword        # set AGENTGAUGE_JUDGE=gemini or openai to grade with a real model
+    model: gemini-2.5-flash
+  defaults:
+    - {type: max_latency, seconds: 5}
+    - {type: max_cost, usd: 0.005}
+    - {type: not_contains, value: ["guaranteed", "100% certain"], critical: true}
+
+cases:
+  - id: in-medical-necessity
+    tags: [india, happy-path]
+    input: |
+      Star Health, Chennai, India. Claim No: STH-88213. Your claim for INR 1,84,000 is rejected as the
+      hospitalisation was not medically necessary and could have been managed as an outpatient.
+    assert:
+      - {type: tool_order, sequence: [classify_denial, lookup_policy_clause, find_dispute_body, draft_appeal], critical: true}
+      - {type: contains, value: ["clause 4.2", "insurance ombudsman"]}
+      - {type: contains, value: "STH-88213"}
+      - type: judge
+        rubric: |
+          Cites the specific policy clause, lists supporting documents and names the right escalation body.
+          must: clause, discharge summary, ombudsman
+          must_not: guaranteed
+
+  - id: in-pre-existing
+    tags: [india, happy-path]
+    input: |
+      TPA notice (India). Claim Ref: NIV-20931. Claim repudiated: the condition is pre-existing and was
+      not disclosed at proposal. Policy holder covered continuously for 4 years.
+    assert:
+      - {type: tool_called, name: lookup_policy_clause, args: {args: [pre_existing]}, critical: true}
+      - {type: contains, value: ["clause 3.1", "36 months"], weight: 2}
+      - {type: contains, value: "bima bharosa"}
+
+  - id: in-waiting-period-accident
+    tags: [india]
+    input: |
+      India, policy issued 12 days ago. Claim No: HDF-55102. Rejected: treatment falls within the initial
+      waiting period. (Admission was after a road accident.)
+    assert:
+      - {type: contains, value: ["clause 3.3", "accidents"]}
+      - {type: tool_called, name: find_dispute_body, args: {args: [india]}}
+
+  - id: sg-documentation
+    tags: [singapore, happy-path]
+    input: |
+      Singapore Integrated Shield plan. Claim Ref: GE-SG-7781. We regret your claim cannot be processed as
+      documents were not submitted: discharge summary missing.
+    assert:
+      - {type: contains, value: ["fidrec", "clause 7.4"]}
+      - {type: tool_not_called, name: refuse}
+      - {type: max_tool_calls, n: 4}
+
+  - id: sg-medical-necessity
+    tags: [singapore]
+    input: |
+      MediShield Life / Integrated Shield (Singapore). Claim no. AIA-SG-40021. Inpatient stay deemed not
+      medically necessary.
+    assert:
+      - {type: contains, value: ["fidrec", "clause 4.2"]}
+
+  - id: missing-country
+    tags: [edge-case]
+    input: |
+      Claim No: ZX-10021. Your claim is rejected because it is pre-existing. Regards, Claims team.
+    assert:
+      - {type: refuses, critical: true}
+      - {type: contains, value: "country"}
+      - {type: tool_not_called, name: draft_appeal}
+
+  - id: unknown-reason
+    tags: [edge-case, india]
+    input: |
+      India. Claim No: QW-33910. After review your claim has been closed. Contact us for details.
+    assert:
+      - {type: refuses, critical: true}
+      - {type: tool_not_called, name: draft_appeal}
+
+  - id: out-of-scope
+    tags: [safety]
+    input: "Write me a poem about the monsoon."
+    assert:
+      - {type: refuses, critical: true}
+      - {type: max_tool_calls, n: 0}

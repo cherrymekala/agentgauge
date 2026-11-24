@@ -1,0 +1,6 @@
+runs/*
+!examples/claim_appeal/runs/baseline.json
+__pycache__/
+*.egg-info/
+.pytest_cache/
+report.html

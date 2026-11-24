@@ -1,0 +1,40 @@
+name: agent-evals
+
+# Runs the eval suite on every pull request and fails the PR if the agent regresses
+# against the committed baseline (pass rate, cost per run, p95 latency).
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+
+  eval-gate:
+    runs-on: ubuntu-latest
+    needs: unit-tests
+    defaults:
+      run:
+        working-directory: examples/claim_appeal
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e "../.."
+      # To grade with a real model instead of the offline judge:
+      #   env: { AGENTGAUGE_JUDGE: gemini, GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }} }
+      - name: Run suite
+        run: agentgauge run suite.yaml --agent agent:appeal_agent --out runs/current.json --html report.html
+      - name: Gate against baseline
+        run: agentgauge compare runs/baseline.json runs/current.json --max-drop 0.05 --max-cost 0.20 --html report.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: examples/claim_appeal/report.html

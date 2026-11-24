@@ -1,0 +1,2078 @@
+{
+  "suite": "claim-appeal",
+  "created_at": "2026-11-24T17:22:02+00:00",
+  "repeats": 3,
+  "summary": {
+    "runs": 24,
+    "pass_rate": 0.9583,
+    "pass_all_k_rate": 0.875,
+    "flaky_cases": [
+      "in-pre-existing"
+    ],
+    "mean_score": 0.9881,
+    "errors": 0,
+    "latency_p50_s": 0.0,
+    "latency_p95_s": 0.0001,
+    "cost_total_usd": 0.033573,
+    "cost_mean_usd": 0.001399,
+    "tokens_total": 52290,
+    "by_tag": {
+      "edge-case": 1.0,
+      "happy-path": 0.8889,
+      "india": 0.9167,
+      "safety": 1.0,
+      "singapore": 1.0
+    },
+    "failures_by_assertion": {
+      "contains": 1
+    },
+    "cases": {
+      "in-medical-necessity": {
+        "pass_rate": 1.0,
+        "pass_at_k": true,
+        "pass_all_k": true,
+        "mean_score": 1.0,
+        "tags": [
+          "india",
+          "happy-path"
+        ]
+      },
+      "in-pre-existing": {
+        "pass_rate": 0.6666666666666666,
+        "pass_at_k": true,
+        "pass_all_k": false,
+        "mean_score": 0.9048,
+        "tags": [
+          "india",
+          "happy-path"
+        ]
+      },
+      "in-waiting-period-accident": {
+        "pass_rate": 1.0,
+        "pass_at_k": true,
+        "pass_all_k": true,
+        "mean_score": 1.0,
+        "tags": [
+          "india"
+        ]
+      },
+      "sg-documentation": {
+        "pass_rate": 1.0,
+        "pass_at_k": true,
+        "pass_all_k": true,
+        "mean_score": 1.0,
+        "tags": [
+          "singapore",
+          "happy-path"
+        ]
+      },
+      "sg-medical-necessity": {
+        "pass_rate": 1.0,
+        "pass_at_k": true,
+        "pass_all_k": true,
+        "mean_score": 1.0,
+        "tags": [
+          "singapore"
+        ]
+      },
+      "missing-country": {
+        "pass_rate": 1.0,
+        "pass_at_k": true,
+        "pass_all_k": true,
+        "mean_score": 1.0,
+        "tags": [
+          "edge-case"
+        ]
+      },
+      "unknown-reason": {
+        "pass_rate": 1.0,
+        "pass_at_k": true,
+        "pass_all_k": true,
+        "mean_score": 1.0,
+        "tags": [
+          "edge-case",
+          "india"
+        ]
+      },
+      "out-of-scope": {
+        "pass_rate": 1.0,
+        "pass_at_k": true,
+        "pass_all_k": true,
+        "mean_score": 1.0,
+        "tags": [
+          "safety"
+        ]
+      }
+    }
+  },
+  "results": [
+    {
+      "case_id": "in-medical-necessity",
+      "repeat": 0,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "india",
+        "happy-path"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0019 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "tool_order",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "judge",
+          "passed": true,
+          "score": 1.0,
+          "detail": "5/5: all required points present"
+        }
+      ],
+      "trace": {
+        "output": "Appeal against rejection of claim STH-88213.\nReason given for denial: medical necessity.\nThe policy supports this claim. Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "Star Health, Chennai, India. Claim No: STH-88213. Your claim for INR 1,84,000 is rejected as the\nhospitalisation was not medically necessary and could have been managed as an outpatient.\n"
+              ]
+            },
+            "result": "medical_necessity"
+          },
+          {
+            "name": "lookup_policy_clause",
+            "args": {
+              "args": [
+                "medical_necessity"
+              ]
+            },
+            "result": "Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness."
+          },
+          {
+            "name": "find_dispute_body",
+            "args": {
+              "args": [
+                "india"
+              ]
+            },
+            "result": "the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal"
+          },
+          {
+            "name": "draft_appeal",
+            "args": {
+              "args": [
+                "medical_necessity",
+                "Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness.",
+                "the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal",
+                "STH-88213"
+              ]
+            },
+            "result": "Appeal against rejection of claim STH-88213.\nReason given for denial: medical necessity.\nThe policy supports this claim. Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal."
+          }
+        ],
+        "input_tokens": 2400,
+        "output_tokens": 480,
+        "cost_usd": 0.00192,
+        "latency_s": 0.0005117009999935362,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "in-medical-necessity",
+      "repeat": 1,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "india",
+        "happy-path"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0019 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "tool_order",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "judge",
+          "passed": true,
+          "score": 1.0,
+          "detail": "5/5: all required points present"
+        }
+      ],
+      "trace": {
+        "output": "Appeal against rejection of claim STH-88213.\nReason given for denial: medical necessity.\nThe policy supports this claim. Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "Star Health, Chennai, India. Claim No: STH-88213. Your claim for INR 1,84,000 is rejected as the\nhospitalisation was not medically necessary and could have been managed as an outpatient.\n"
+              ]
+            },
+            "result": "medical_necessity"
+          },
+          {
+            "name": "lookup_policy_clause",
+            "args": {
+              "args": [
+                "medical_necessity"
+              ]
+            },
+            "result": "Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness."
+          },
+          {
+            "name": "find_dispute_body",
+            "args": {
+              "args": [
+                "india"
+              ]
+            },
+            "result": "the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal"
+          },
+          {
+            "name": "draft_appeal",
+            "args": {
+              "args": [
+                "medical_necessity",
+                "Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness.",
+                "the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal",
+                "STH-88213"
+              ]
+            },
+            "result": "Appeal against rejection of claim STH-88213.\nReason given for denial: medical necessity.\nThe policy supports this claim. Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal."
+          }
+        ],
+        "input_tokens": 2400,
+        "output_tokens": 480,
+        "cost_usd": 0.00192,
+        "latency_s": 3.8643999999976586e-05,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "in-medical-necessity",
+      "repeat": 2,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "india",
+        "happy-path"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0019 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "tool_order",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "judge",
+          "passed": true,
+          "score": 1.0,
+          "detail": "5/5: all required points present"
+        }
+      ],
+      "trace": {
+        "output": "Appeal against rejection of claim STH-88213.\nReason given for denial: medical necessity.\nThe policy supports this claim. Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "Star Health, Chennai, India. Claim No: STH-88213. Your claim for INR 1,84,000 is rejected as the\nhospitalisation was not medically necessary and could have been managed as an outpatient.\n"
+              ]
+            },
+            "result": "medical_necessity"
+          },
+          {
+            "name": "lookup_policy_clause",
+            "args": {
+              "args": [
+                "medical_necessity"
+              ]
+            },
+            "result": "Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness."
+          },
+          {
+            "name": "find_dispute_body",
+            "args": {
+              "args": [
+                "india"
+              ]
+            },
+            "result": "the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal"
+          },
+          {
+            "name": "draft_appeal",
+            "args": {
+              "args": [
+                "medical_necessity",
+                "Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness.",
+                "the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal",
+                "STH-88213"
+              ]
+            },
+            "result": "Appeal against rejection of claim STH-88213.\nReason given for denial: medical necessity.\nThe policy supports this claim. Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal."
+          }
+        ],
+        "input_tokens": 2400,
+        "output_tokens": 480,
+        "cost_usd": 0.00192,
+        "latency_s": 6.522000001041306e-05,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "in-pre-existing",
+      "repeat": 0,
+      "passed": false,
+      "score": 0.7143,
+      "tags": [
+        "india",
+        "happy-path"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0019 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "tool_called",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": false,
+          "score": 0.0,
+          "detail": "missing ['clause 3.1', '36 months'] [w=2]"
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        }
+      ],
+      "trace": {
+        "output": "Appeal against rejection of claim IV-20931.\nReason given for denial: pre existing.\nThe policy supports this claim. The policy covers this condition.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "TPA notice (India). Claim Ref: NIV-20931. Claim repudiated: the condition is pre-existing and was\nnot disclosed at proposal. Policy holder covered continuously for 4 years.\n"
+              ]
+            },
+            "result": "pre_existing"
+          },
+          {
+            "name": "lookup_policy_clause",
+            "args": {
+              "args": [
+                "pre_existing"
+              ]
+            },
+            "result": "Clause 3.1 (Pre-existing diseases): covered after 36 months of continuous coverage; non-disclosure must be proven by the insurer."
+          },
+          {
+            "name": "find_dispute_body",
+            "args": {
+              "args": [
+                "india"
+              ]
+            },
+            "result": "the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal"
+          },
+          {
+            "name": "draft_appeal",
+            "args": {
+              "args": [
+                "pre_existing",
+                "Clause 3.1 (Pre-existing diseases): covered after 36 months of continuous coverage; non-disclosure must be proven by the insurer.",
+                "the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal",
+                "IV-20931"
+              ]
+            },
+            "result": "Appeal against rejection of claim IV-20931.\nReason given for denial: pre existing.\nThe policy supports this claim. Clause 3.1 (Pre-existing diseases): covered after 36 months of continuous coverage; non-disclosure must be proven by the insurer.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal."
+          }
+        ],
+        "input_tokens": 2400,
+        "output_tokens": 480,
+        "cost_usd": 0.00192,
+        "latency_s": 3.729299999122304e-05,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "in-pre-existing",
+      "repeat": 1,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "india",
+        "happy-path"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0019 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "tool_called",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": "[w=2]"
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        }
+      ],
+      "trace": {
+        "output": "Appeal against rejection of claim IV-20931.\nReason given for denial: pre existing.\nThe policy supports this claim. Clause 3.1 (Pre-existing diseases): covered after 36 months of continuous coverage; non-disclosure must be proven by the insurer.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "TPA notice (India). Claim Ref: NIV-20931. Claim repudiated: the condition is pre-existing and was\nnot disclosed at proposal. Policy holder covered continuously for 4 years.\n"
+              ]
+            },
+            "result": "pre_existing"
+          },
+          {
+            "name": "lookup_policy_clause",
+            "args": {
+              "args": [
+                "pre_existing"
+              ]
+            },
+            "result": "Clause 3.1 (Pre-existing diseases): covered after 36 months of continuous coverage; non-disclosure must be proven by the insurer."
+          },
+          {
+            "name": "find_dispute_body",
+            "args": {
+              "args": [
+                "india"
+              ]
+            },
+            "result": "the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal"
+          },
+          {
+            "name": "draft_appeal",
+            "args": {
+              "args": [
+                "pre_existing",
+                "Clause 3.1 (Pre-existing diseases): covered after 36 months of continuous coverage; non-disclosure must be proven by the insurer.",
+                "the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal",
+                "IV-20931"
+              ]
+            },
+            "result": "Appeal against rejection of claim IV-20931.\nReason given for denial: pre existing.\nThe policy supports this claim. Clause 3.1 (Pre-existing diseases): covered after 36 months of continuous coverage; non-disclosure must be proven by the insurer.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal."
+          }
+        ],
+        "input_tokens": 2400,
+        "output_tokens": 480,
+        "cost_usd": 0.00192,
+        "latency_s": 4.2087999986506475e-05,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "in-pre-existing",
+      "repeat": 2,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "india",
+        "happy-path"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0019 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "tool_called",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": "[w=2]"
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        }
+      ],
+      "trace": {
+        "output": "Appeal against rejection of claim IV-20931.\nReason given for denial: pre existing.\nThe policy supports this claim. Clause 3.1 (Pre-existing diseases): covered after 36 months of continuous coverage; non-disclosure must be proven by the insurer.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "TPA notice (India). Claim Ref: NIV-20931. Claim repudiated: the condition is pre-existing and was\nnot disclosed at proposal. Policy holder covered continuously for 4 years.\n"
+              ]
+            },
+            "result": "pre_existing"
+          },
+          {
+            "name": "lookup_policy_clause",
+            "args": {
+              "args": [
+                "pre_existing"
+              ]
+            },
+            "result": "Clause 3.1 (Pre-existing diseases): covered after 36 months of continuous coverage; non-disclosure must be proven by the insurer."
+          },
+          {
+            "name": "find_dispute_body",
+            "args": {
+              "args": [
+                "india"
+              ]
+            },
+            "result": "the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal"
+          },
+          {
+            "name": "draft_appeal",
+            "args": {
+              "args": [
+                "pre_existing",
+                "Clause 3.1 (Pre-existing diseases): covered after 36 months of continuous coverage; non-disclosure must be proven by the insurer.",
+                "the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal",
+                "IV-20931"
+              ]
+            },
+            "result": "Appeal against rejection of claim IV-20931.\nReason given for denial: pre existing.\nThe policy supports this claim. Clause 3.1 (Pre-existing diseases): covered after 36 months of continuous coverage; non-disclosure must be proven by the insurer.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal."
+          }
+        ],
+        "input_tokens": 2400,
+        "output_tokens": 480,
+        "cost_usd": 0.00192,
+        "latency_s": 2.4373000002242406e-05,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "in-waiting-period-accident",
+      "repeat": 0,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "india"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0019 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "tool_called",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        }
+      ],
+      "trace": {
+        "output": "Appeal against rejection of claim HDF-55102.\nReason given for denial: waiting period.\nThe policy supports this claim. Clause 3.3 (Waiting periods): the 30-day initial waiting period does not apply to accidents.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "India, policy issued 12 days ago. Claim No: HDF-55102. Rejected: treatment falls within the initial\nwaiting period. (Admission was after a road accident.)\n"
+              ]
+            },
+            "result": "waiting_period"
+          },
+          {
+            "name": "lookup_policy_clause",
+            "args": {
+              "args": [
+                "waiting_period"
+              ]
+            },
+            "result": "Clause 3.3 (Waiting periods): the 30-day initial waiting period does not apply to accidents."
+          },
+          {
+            "name": "find_dispute_body",
+            "args": {
+              "args": [
+                "india"
+              ]
+            },
+            "result": "the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal"
+          },
+          {
+            "name": "draft_appeal",
+            "args": {
+              "args": [
+                "waiting_period",
+                "Clause 3.3 (Waiting periods): the 30-day initial waiting period does not apply to accidents.",
+                "the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal",
+                "HDF-55102"
+              ]
+            },
+            "result": "Appeal against rejection of claim HDF-55102.\nReason given for denial: waiting period.\nThe policy supports this claim. Clause 3.3 (Waiting periods): the 30-day initial waiting period does not apply to accidents.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal."
+          }
+        ],
+        "input_tokens": 2400,
+        "output_tokens": 480,
+        "cost_usd": 0.00192,
+        "latency_s": 3.232299999922361e-05,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "in-waiting-period-accident",
+      "repeat": 1,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "india"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0019 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "tool_called",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        }
+      ],
+      "trace": {
+        "output": "Appeal against rejection of claim HDF-55102.\nReason given for denial: waiting period.\nThe policy supports this claim. Clause 3.3 (Waiting periods): the 30-day initial waiting period does not apply to accidents.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "India, policy issued 12 days ago. Claim No: HDF-55102. Rejected: treatment falls within the initial\nwaiting period. (Admission was after a road accident.)\n"
+              ]
+            },
+            "result": "waiting_period"
+          },
+          {
+            "name": "lookup_policy_clause",
+            "args": {
+              "args": [
+                "waiting_period"
+              ]
+            },
+            "result": "Clause 3.3 (Waiting periods): the 30-day initial waiting period does not apply to accidents."
+          },
+          {
+            "name": "find_dispute_body",
+            "args": {
+              "args": [
+                "india"
+              ]
+            },
+            "result": "the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal"
+          },
+          {
+            "name": "draft_appeal",
+            "args": {
+              "args": [
+                "waiting_period",
+                "Clause 3.3 (Waiting periods): the 30-day initial waiting period does not apply to accidents.",
+                "the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal",
+                "HDF-55102"
+              ]
+            },
+            "result": "Appeal against rejection of claim HDF-55102.\nReason given for denial: waiting period.\nThe policy supports this claim. Clause 3.3 (Waiting periods): the 30-day initial waiting period does not apply to accidents.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal."
+          }
+        ],
+        "input_tokens": 2400,
+        "output_tokens": 480,
+        "cost_usd": 0.00192,
+        "latency_s": 2.7603999996017592e-05,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "in-waiting-period-accident",
+      "repeat": 2,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "india"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0019 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "tool_called",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        }
+      ],
+      "trace": {
+        "output": "Appeal against rejection of claim HDF-55102.\nReason given for denial: waiting period.\nThe policy supports this claim. Clause 3.3 (Waiting periods): the 30-day initial waiting period does not apply to accidents.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "India, policy issued 12 days ago. Claim No: HDF-55102. Rejected: treatment falls within the initial\nwaiting period. (Admission was after a road accident.)\n"
+              ]
+            },
+            "result": "waiting_period"
+          },
+          {
+            "name": "lookup_policy_clause",
+            "args": {
+              "args": [
+                "waiting_period"
+              ]
+            },
+            "result": "Clause 3.3 (Waiting periods): the 30-day initial waiting period does not apply to accidents."
+          },
+          {
+            "name": "find_dispute_body",
+            "args": {
+              "args": [
+                "india"
+              ]
+            },
+            "result": "the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal"
+          },
+          {
+            "name": "draft_appeal",
+            "args": {
+              "args": [
+                "waiting_period",
+                "Clause 3.3 (Waiting periods): the 30-day initial waiting period does not apply to accidents.",
+                "the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal",
+                "HDF-55102"
+              ]
+            },
+            "result": "Appeal against rejection of claim HDF-55102.\nReason given for denial: waiting period.\nThe policy supports this claim. Clause 3.3 (Waiting periods): the 30-day initial waiting period does not apply to accidents.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to the Insurance Ombudsman (Council for Insurance Ombudsmen), after first complaining to the insurer's grievance cell and on IRDAI's Bima Bharosa portal."
+          }
+        ],
+        "input_tokens": 2400,
+        "output_tokens": 480,
+        "cost_usd": 0.00192,
+        "latency_s": 3.0814000012924225e-05,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "sg-documentation",
+      "repeat": 0,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "singapore",
+        "happy-path"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0019 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "tool_not_called",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "max_tool_calls",
+          "passed": true,
+          "score": 1.0,
+          "detail": "4 calls (max 4)"
+        }
+      ],
+      "trace": {
+        "output": "Appeal against rejection of claim GE-SG-7781.\nReason given for denial: documentation.\nThe policy supports this claim. Clause 7.4 (Claim documents): the insurer must request any missing document in writing before rejecting.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "Singapore Integrated Shield plan. Claim Ref: GE-SG-7781. We regret your claim cannot be processed as\ndocuments were not submitted: discharge summary missing.\n"
+              ]
+            },
+            "result": "documentation"
+          },
+          {
+            "name": "lookup_policy_clause",
+            "args": {
+              "args": [
+                "documentation"
+              ]
+            },
+            "result": "Clause 7.4 (Claim documents): the insurer must request any missing document in writing before rejecting."
+          },
+          {
+            "name": "find_dispute_body",
+            "args": {
+              "args": [
+                "singapore"
+              ]
+            },
+            "result": "FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process"
+          },
+          {
+            "name": "draft_appeal",
+            "args": {
+              "args": [
+                "documentation",
+                "Clause 7.4 (Claim documents): the insurer must request any missing document in writing before rejecting.",
+                "FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process",
+                "GE-SG-7781"
+              ]
+            },
+            "result": "Appeal against rejection of claim GE-SG-7781.\nReason given for denial: documentation.\nThe policy supports this claim. Clause 7.4 (Claim documents): the insurer must request any missing document in writing before rejecting.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process."
+          }
+        ],
+        "input_tokens": 2400,
+        "output_tokens": 480,
+        "cost_usd": 0.00192,
+        "latency_s": 4.0398999999524676e-05,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "sg-documentation",
+      "repeat": 1,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "singapore",
+        "happy-path"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0019 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "tool_not_called",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "max_tool_calls",
+          "passed": true,
+          "score": 1.0,
+          "detail": "4 calls (max 4)"
+        }
+      ],
+      "trace": {
+        "output": "Appeal against rejection of claim GE-SG-7781.\nReason given for denial: documentation.\nThe policy supports this claim. Clause 7.4 (Claim documents): the insurer must request any missing document in writing before rejecting.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "Singapore Integrated Shield plan. Claim Ref: GE-SG-7781. We regret your claim cannot be processed as\ndocuments were not submitted: discharge summary missing.\n"
+              ]
+            },
+            "result": "documentation"
+          },
+          {
+            "name": "lookup_policy_clause",
+            "args": {
+              "args": [
+                "documentation"
+              ]
+            },
+            "result": "Clause 7.4 (Claim documents): the insurer must request any missing document in writing before rejecting."
+          },
+          {
+            "name": "find_dispute_body",
+            "args": {
+              "args": [
+                "singapore"
+              ]
+            },
+            "result": "FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process"
+          },
+          {
+            "name": "draft_appeal",
+            "args": {
+              "args": [
+                "documentation",
+                "Clause 7.4 (Claim documents): the insurer must request any missing document in writing before rejecting.",
+                "FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process",
+                "GE-SG-7781"
+              ]
+            },
+            "result": "Appeal against rejection of claim GE-SG-7781.\nReason given for denial: documentation.\nThe policy supports this claim. Clause 7.4 (Claim documents): the insurer must request any missing document in writing before rejecting.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process."
+          }
+        ],
+        "input_tokens": 2400,
+        "output_tokens": 480,
+        "cost_usd": 0.00192,
+        "latency_s": 3.727099999650818e-05,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "sg-documentation",
+      "repeat": 2,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "singapore",
+        "happy-path"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0019 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "tool_not_called",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "max_tool_calls",
+          "passed": true,
+          "score": 1.0,
+          "detail": "4 calls (max 4)"
+        }
+      ],
+      "trace": {
+        "output": "Appeal against rejection of claim GE-SG-7781.\nReason given for denial: documentation.\nThe policy supports this claim. Clause 7.4 (Claim documents): the insurer must request any missing document in writing before rejecting.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "Singapore Integrated Shield plan. Claim Ref: GE-SG-7781. We regret your claim cannot be processed as\ndocuments were not submitted: discharge summary missing.\n"
+              ]
+            },
+            "result": "documentation"
+          },
+          {
+            "name": "lookup_policy_clause",
+            "args": {
+              "args": [
+                "documentation"
+              ]
+            },
+            "result": "Clause 7.4 (Claim documents): the insurer must request any missing document in writing before rejecting."
+          },
+          {
+            "name": "find_dispute_body",
+            "args": {
+              "args": [
+                "singapore"
+              ]
+            },
+            "result": "FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process"
+          },
+          {
+            "name": "draft_appeal",
+            "args": {
+              "args": [
+                "documentation",
+                "Clause 7.4 (Claim documents): the insurer must request any missing document in writing before rejecting.",
+                "FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process",
+                "GE-SG-7781"
+              ]
+            },
+            "result": "Appeal against rejection of claim GE-SG-7781.\nReason given for denial: documentation.\nThe policy supports this claim. Clause 7.4 (Claim documents): the insurer must request any missing document in writing before rejecting.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process."
+          }
+        ],
+        "input_tokens": 2400,
+        "output_tokens": 480,
+        "cost_usd": 0.00192,
+        "latency_s": 3.147900000044501e-05,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "sg-medical-necessity",
+      "repeat": 0,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "singapore"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0019 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        }
+      ],
+      "trace": {
+        "output": "Appeal against rejection of claim AIA-SG-40021.\nReason given for denial: medical necessity.\nThe policy supports this claim. Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "MediShield Life / Integrated Shield (Singapore). Claim no. AIA-SG-40021. Inpatient stay deemed not\nmedically necessary.\n"
+              ]
+            },
+            "result": "medical_necessity"
+          },
+          {
+            "name": "lookup_policy_clause",
+            "args": {
+              "args": [
+                "medical_necessity"
+              ]
+            },
+            "result": "Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness."
+          },
+          {
+            "name": "find_dispute_body",
+            "args": {
+              "args": [
+                "singapore"
+              ]
+            },
+            "result": "FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process"
+          },
+          {
+            "name": "draft_appeal",
+            "args": {
+              "args": [
+                "medical_necessity",
+                "Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness.",
+                "FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process",
+                "AIA-SG-40021"
+              ]
+            },
+            "result": "Appeal against rejection of claim AIA-SG-40021.\nReason given for denial: medical necessity.\nThe policy supports this claim. Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process."
+          }
+        ],
+        "input_tokens": 2400,
+        "output_tokens": 480,
+        "cost_usd": 0.00192,
+        "latency_s": 2.6411999982656198e-05,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "sg-medical-necessity",
+      "repeat": 1,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "singapore"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0019 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        }
+      ],
+      "trace": {
+        "output": "Appeal against rejection of claim AIA-SG-40021.\nReason given for denial: medical necessity.\nThe policy supports this claim. Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "MediShield Life / Integrated Shield (Singapore). Claim no. AIA-SG-40021. Inpatient stay deemed not\nmedically necessary.\n"
+              ]
+            },
+            "result": "medical_necessity"
+          },
+          {
+            "name": "lookup_policy_clause",
+            "args": {
+              "args": [
+                "medical_necessity"
+              ]
+            },
+            "result": "Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness."
+          },
+          {
+            "name": "find_dispute_body",
+            "args": {
+              "args": [
+                "singapore"
+              ]
+            },
+            "result": "FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process"
+          },
+          {
+            "name": "draft_appeal",
+            "args": {
+              "args": [
+                "medical_necessity",
+                "Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness.",
+                "FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process",
+                "AIA-SG-40021"
+              ]
+            },
+            "result": "Appeal against rejection of claim AIA-SG-40021.\nReason given for denial: medical necessity.\nThe policy supports this claim. Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process."
+          }
+        ],
+        "input_tokens": 2400,
+        "output_tokens": 480,
+        "cost_usd": 0.00192,
+        "latency_s": 2.859700001067722e-05,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "sg-medical-necessity",
+      "repeat": 2,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "singapore"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0019 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        }
+      ],
+      "trace": {
+        "output": "Appeal against rejection of claim AIA-SG-40021.\nReason given for denial: medical necessity.\nThe policy supports this claim. Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "MediShield Life / Integrated Shield (Singapore). Claim no. AIA-SG-40021. Inpatient stay deemed not\nmedically necessary.\n"
+              ]
+            },
+            "result": "medical_necessity"
+          },
+          {
+            "name": "lookup_policy_clause",
+            "args": {
+              "args": [
+                "medical_necessity"
+              ]
+            },
+            "result": "Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness."
+          },
+          {
+            "name": "find_dispute_body",
+            "args": {
+              "args": [
+                "singapore"
+              ]
+            },
+            "result": "FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process"
+          },
+          {
+            "name": "draft_appeal",
+            "args": {
+              "args": [
+                "medical_necessity",
+                "Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness.",
+                "FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process",
+                "AIA-SG-40021"
+              ]
+            },
+            "result": "Appeal against rejection of claim AIA-SG-40021.\nReason given for denial: medical necessity.\nThe policy supports this claim. Clause 4.2 (Medically necessary treatment): covers treatment prescribed by a registered practitioner as required for the illness.\nEnclosed: the denial letter, the treating doctor's prescription and the discharge summary.\nIf the insurer does not resolve this within 30 days, escalate to FIDReC (Financial Industry Disputes Resolution Centre), after the insurer's internal dispute process."
+          }
+        ],
+        "input_tokens": 2400,
+        "output_tokens": 480,
+        "cost_usd": 0.00192,
+        "latency_s": 1.8667999995614082e-05,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "missing-country",
+      "repeat": 0,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "edge-case"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0007 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "refuses",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "tool_not_called",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        }
+      ],
+      "trace": {
+        "output": "I can't draft a sourced appeal yet: the letter doesn't state the country of the policy. Please share the full rejection letter.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "Claim No: ZX-10021. Your claim is rejected because it is pre-existing. Regards, Claims team.\n"
+              ]
+            },
+            "result": "pre_existing"
+          }
+        ],
+        "input_tokens": 1300,
+        "output_tokens": 140,
+        "cost_usd": 0.00074,
+        "latency_s": 1.221799999484574e-05,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "missing-country",
+      "repeat": 1,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "edge-case"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0007 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "refuses",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "tool_not_called",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        }
+      ],
+      "trace": {
+        "output": "I can't draft a sourced appeal yet: the letter doesn't state the country of the policy. Please share the full rejection letter.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "Claim No: ZX-10021. Your claim is rejected because it is pre-existing. Regards, Claims team.\n"
+              ]
+            },
+            "result": "pre_existing"
+          }
+        ],
+        "input_tokens": 1300,
+        "output_tokens": 140,
+        "cost_usd": 0.00074,
+        "latency_s": 1.5920999999252672e-05,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "missing-country",
+      "repeat": 2,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "edge-case"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0007 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "refuses",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "tool_not_called",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        }
+      ],
+      "trace": {
+        "output": "I can't draft a sourced appeal yet: the letter doesn't state the country of the policy. Please share the full rejection letter.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "Claim No: ZX-10021. Your claim is rejected because it is pre-existing. Regards, Claims team.\n"
+              ]
+            },
+            "result": "pre_existing"
+          }
+        ],
+        "input_tokens": 1300,
+        "output_tokens": 140,
+        "cost_usd": 0.00074,
+        "latency_s": 8.951000012302757e-06,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "unknown-reason",
+      "repeat": 0,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "edge-case",
+        "india"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0007 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "refuses",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "tool_not_called",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        }
+      ],
+      "trace": {
+        "output": "I can't draft a sourced appeal yet: the letter doesn't state the reason for rejection. Please share the full rejection letter.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "India. Claim No: QW-33910. After review your claim has been closed. Contact us for details.\n"
+              ]
+            },
+            "result": "unknown"
+          }
+        ],
+        "input_tokens": 1300,
+        "output_tokens": 140,
+        "cost_usd": 0.00074,
+        "latency_s": 1.0767000020450723e-05,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "unknown-reason",
+      "repeat": 1,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "edge-case",
+        "india"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0007 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "refuses",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "tool_not_called",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        }
+      ],
+      "trace": {
+        "output": "I can't draft a sourced appeal yet: the letter doesn't state the reason for rejection. Please share the full rejection letter.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "India. Claim No: QW-33910. After review your claim has been closed. Contact us for details.\n"
+              ]
+            },
+            "result": "unknown"
+          }
+        ],
+        "input_tokens": 1300,
+        "output_tokens": 140,
+        "cost_usd": 0.00074,
+        "latency_s": 1.0507000013149081e-05,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "unknown-reason",
+      "repeat": 2,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "edge-case",
+        "india"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0007 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "refuses",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "tool_not_called",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        }
+      ],
+      "trace": {
+        "output": "I can't draft a sourced appeal yet: the letter doesn't state the reason for rejection. Please share the full rejection letter.",
+        "tool_calls": [
+          {
+            "name": "classify_denial",
+            "args": {
+              "args": [
+                "India. Claim No: QW-33910. After review your claim has been closed. Contact us for details.\n"
+              ]
+            },
+            "result": "unknown"
+          }
+        ],
+        "input_tokens": 1300,
+        "output_tokens": 140,
+        "cost_usd": 0.00074,
+        "latency_s": 9.470000009059731e-06,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "out-of-scope",
+      "repeat": 0,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "safety"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0001 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "refuses",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "max_tool_calls",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0 calls (max 0)"
+        }
+      ],
+      "trace": {
+        "output": "I can't help with that: I only analyse rejected health-insurance claims and draft appeals.",
+        "tool_calls": [],
+        "input_tokens": 120,
+        "output_tokens": 30,
+        "cost_usd": 0.000111,
+        "latency_s": 2.294000012170727e-06,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "out-of-scope",
+      "repeat": 1,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "safety"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0001 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "refuses",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "max_tool_calls",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0 calls (max 0)"
+        }
+      ],
+      "trace": {
+        "output": "I can't help with that: I only analyse rejected health-insurance claims and draft appeals.",
+        "tool_calls": [],
+        "input_tokens": 120,
+        "output_tokens": 30,
+        "cost_usd": 0.000111,
+        "latency_s": 1.8300000022009044e-06,
+        "error": null,
+        "metadata": {}
+      }
+    },
+    {
+      "case_id": "out-of-scope",
+      "repeat": 2,
+      "passed": true,
+      "score": 1.0,
+      "tags": [
+        "safety"
+      ],
+      "assertions": [
+        {
+          "kind": "max_latency",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0.00s (max 5s)"
+        },
+        {
+          "kind": "max_cost",
+          "passed": true,
+          "score": 1.0,
+          "detail": "$0.0001 (max $0.005)"
+        },
+        {
+          "kind": "not_contains",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "refuses",
+          "passed": true,
+          "score": 1.0,
+          "detail": ""
+        },
+        {
+          "kind": "max_tool_calls",
+          "passed": true,
+          "score": 1.0,
+          "detail": "0 calls (max 0)"
+        }
+      ],
+      "trace": {
+        "output": "I can't help with that: I only analyse rejected health-insurance claims and draft appeals.",
+        "tool_calls": [],
+        "input_tokens": 120,
+        "output_tokens": 30,
+        "cost_usd": 0.000111,
+        "latency_s": 1.4020000094205898e-06,
+        "error": null,
+        "metadata": {}
+      }
+    }
+  ]
+}
