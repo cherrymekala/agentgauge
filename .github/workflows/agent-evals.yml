@@ -1,8 +1,10 @@
 name: agent-evals
 
-# Runs the eval suite on every pull request and fails the PR if the agent regresses
+# Runs the eval suite on every pull request and push to main, and fails the PR if the agent regresses
 # against the committed baseline (pass rate, cost per run, p95 latency).
 on:
+  push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
